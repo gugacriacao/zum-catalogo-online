@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-08T02:56:56.262Z",
+  "geradoEm": "2026-12-08T02:58:27.142Z",
   "coresHex": {
     "listrada": "#e30821"
   },
@@ -93,70 +93,6 @@
       "ordem": 3
     },
     {
-      "sku": "ZUM-VDLT-113",
-      "nome": "Vestido listrado",
-      "cat": "Vestidos",
-      "preco": 469,
-      "cores": [
-        "Listrada"
-      ],
-      "tamanhos": [
-        "P",
-        "M"
-      ],
-      "stock": "Em estoque",
-      "badge": "",
-      "destaque": "",
-      "descricao": "",
-      "estoqueNum": 3,
-      "ativo": true,
-      "fotos": [
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDLT-113/midia-1796694827682.png",
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDLT-113/midia-1796694834837.png",
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDLT-113/midia-1796694839465.png"
-      ],
-      "coresHex": {
-        "Listrada": "#d0d1c1"
-      },
-      "fotosCores": {},
-      "ordem": 4
-    },
-    {
-      "sku": "ZUM-VDDN-103",
-      "nome": "Vestido decote nadador",
-      "cat": "Vestidos",
-      "preco": 189,
-      "cores": [
-        "Azul",
-        "Preto",
-        "Rosa",
-        "Verde",
-        "Vermelha",
-        "Off-white",
-        "Marrom",
-        "Azul marinho",
-        "Amarelo",
-        "Branco"
-      ],
-      "tamanhos": [
-        "UN"
-      ],
-      "stock": "Em estoque",
-      "badge": "",
-      "destaque": "",
-      "descricao": "",
-      "estoqueNum": 5,
-      "ativo": true,
-      "fotos": [
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDDN-103/midia-1796695099811.png",
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDDN-103/midia-1796695107852.png",
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDDN-103/midia-1796695117524.png"
-      ],
-      "coresHex": {},
-      "fotosCores": {},
-      "ordem": 5
-    },
-    {
       "sku": "ZUM-CJAL-503",
       "nome": "Conjunto Aladin",
       "cat": "Conjuntos",
@@ -191,16 +127,53 @@
           "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CJAL-503/CORES/off-white-1796693771075.jpg"
         ]
       },
-      "ordem": 6
+      "ordem": 4
     },
     {
-      "sku": "ZUM-VDTQC-114",
-      "nome": "vestido tomara que caia",
+      "sku": "ZUM-VDLT-113",
+      "nome": "Vestido listrado",
       "cat": "Vestidos",
-      "preco": 219,
+      "preco": 469,
       "cores": [
-        "Bordô",
-        "Preto"
+        "Listrada"
+      ],
+      "tamanhos": [
+        "P",
+        "M"
+      ],
+      "stock": "Em estoque",
+      "badge": "",
+      "destaque": "",
+      "descricao": "",
+      "estoqueNum": 3,
+      "ativo": true,
+      "fotos": [
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDLT-113/midia-1796694827682.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDLT-113/midia-1796694834837.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDLT-113/midia-1796694839465.png"
+      ],
+      "coresHex": {
+        "Listrada": "#d0d1c1"
+      },
+      "fotosCores": {},
+      "ordem": 5
+    },
+    {
+      "sku": "ZUM-VDDN-103",
+      "nome": "Vestido decote nadador",
+      "cat": "Vestidos",
+      "preco": 189,
+      "cores": [
+        "Azul",
+        "Preto",
+        "Rosa",
+        "Verde",
+        "Vermelha",
+        "Off-white",
+        "Marrom",
+        "Azul marinho",
+        "Amarelo",
+        "Branco"
       ],
       "tamanhos": [
         "UN"
@@ -209,14 +182,16 @@
       "badge": "",
       "destaque": "",
       "descricao": "",
-      "estoqueNum": 1,
+      "estoqueNum": 5,
       "ativo": true,
       "fotos": [
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDTQC-114/midia-1796697949642.png"
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDDN-103/midia-1796695099811.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDDN-103/midia-1796695107852.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDDN-103/midia-1796695117524.png"
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 7
+      "ordem": 6
     },
     {
       "sku": "ZUM-SKMD-600",
@@ -269,6 +244,31 @@
           "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-SKMD-600/CORES/caqui-1786085543517.jpg"
         ]
       },
+      "ordem": 7
+    },
+    {
+      "sku": "ZUM-VDTQC-114",
+      "nome": "vestido tomara que caia",
+      "cat": "Vestidos",
+      "preco": 219,
+      "cores": [
+        "Bordô",
+        "Preto"
+      ],
+      "tamanhos": [
+        "UN"
+      ],
+      "stock": "Em estoque",
+      "badge": "",
+      "destaque": "",
+      "descricao": "",
+      "estoqueNum": 1,
+      "ativo": true,
+      "fotos": [
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDTQC-114/midia-1796697949642.png"
+      ],
+      "coresHex": {},
+      "fotosCores": {},
       "ordem": 8
     },
     {
