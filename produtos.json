@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-11-25T02:30:43.363Z",
+  "geradoEm": "2026-12-08T01:38:35.188Z",
   "coresHex": {
     "listrada": "#e30821"
   },
@@ -524,7 +524,7 @@
       "badge": "",
       "destaque": "Tecido Poliamida. Tamanho único: 36/42",
       "descricao": "",
-      "estoqueNum": 2,
+      "estoqueNum": 1,
       "ativo": true,
       "fotos": [
         "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDMG-104/midia-1783480241093.png",
@@ -724,7 +724,7 @@
       "badge": "",
       "destaque": "",
       "descricao": "",
-      "estoqueNum": 3,
+      "estoqueNum": 2,
       "ativo": true,
       "fotos": [],
       "coresHex": {},
@@ -771,7 +771,7 @@
       "badge": "",
       "destaque": "",
       "descricao": "",
-      "estoqueNum": 2,
+      "estoqueNum": 1,
       "ativo": true,
       "fotos": [],
       "coresHex": {},
@@ -782,7 +782,7 @@
       "sku": "ZUM-VDLT-113",
       "nome": "Vestido listrado",
       "cat": "Vestidos",
-      "preco": 469.9,
+      "preco": 469,
       "cores": [
         "Listrada"
       ],
@@ -845,9 +845,21 @@
       "descricao": "",
       "estoqueNum": 4,
       "ativo": true,
-      "fotos": [],
+      "fotos": [
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CJAL-503/midia-1796693665975.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CJAL-503/midia-1796693684227.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CJAL-503/midia-1796693739918.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CJAL-503/midia-1796693746254.png"
+      ],
       "coresHex": {},
-      "fotosCores": {},
+      "fotosCores": {
+        "Rosa": [
+          "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CJAL-503/CORES/rosa-1796693761181.jpg"
+        ],
+        "Off-white": [
+          "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CJAL-503/CORES/off-white-1796693771075.jpg"
+        ]
+      },
       "ordem": 26
     },
     {
@@ -958,9 +970,14 @@
       "badge": "",
       "destaque": "",
       "descricao": "",
-      "estoqueNum": 4,
+      "estoqueNum": 2,
       "ativo": true,
-      "fotos": [],
+      "fotos": [
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDRE-115/midia-1796693828796.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDRE-115/midia-1796693836894.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDRE-115/midia-1796693843671.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDRE-115/midia-1796693853339.png"
+      ],
       "coresHex": {},
       "fotosCores": {},
       "ordem": 31
@@ -982,7 +999,7 @@
       "badge": "",
       "destaque": "",
       "descricao": "",
-      "estoqueNum": 4,
+      "estoqueNum": 3,
       "ativo": true,
       "fotos": [],
       "coresHex": {},
