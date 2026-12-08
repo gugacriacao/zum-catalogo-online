@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-08T02:58:27.142Z",
+  "geradoEm": "2026-12-08T02:59:33.013Z",
   "coresHex": {
     "listrada": "#e30821"
   },
@@ -508,8 +508,8 @@
       "badge": "",
       "destaque": "",
       "descricao": "",
-      "estoqueNum": 0,
-      "ativo": false,
+      "estoqueNum": 1,
+      "ativo": true,
       "fotos": [
         "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDRC-105/midia-1783864612196.png",
         "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDRC-105/midia-1783477624666.png"
