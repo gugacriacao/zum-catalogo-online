@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-11T02:41:13.693Z",
+  "geradoEm": "2026-12-11T02:51:51.510Z",
   "coresHex": {
     "listrada": "#e30821"
   },
@@ -139,8 +139,7 @@
       "estoqueNum": 3,
       "ativo": true,
       "fotos": [
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-RGBB-801/midia-1796956223637.png",
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-RGBB-801/midia-1796956335373.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-RGBB-801/midia-1796957496089.png",
         "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-RGBB-801/midia-1796956239152.png"
       ],
       "coresHex": {},
@@ -178,6 +177,33 @@
       "ordem": 6
     },
     {
+      "sku": "ZUM-BLTQC-702",
+      "nome": "Blusa tomara que caia",
+      "cat": "Blusas",
+      "preco": 295,
+      "cores": [
+        "Amarelo",
+        "Verde"
+      ],
+      "tamanhos": [
+        "P",
+        "M"
+      ],
+      "stock": "Em estoque",
+      "badge": "",
+      "destaque": "",
+      "descricao": "",
+      "estoqueNum": 6,
+      "ativo": true,
+      "fotos": [
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-BLTQC-702/midia-1796957476644.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-BLTQC-702/midia-1796956856528.png"
+      ],
+      "coresHex": {},
+      "fotosCores": {},
+      "ordem": 7
+    },
+    {
       "sku": "ZUM-CJAL-503",
       "nome": "Conjunto Aladin",
       "cat": "Conjuntos",
@@ -212,7 +238,7 @@
           "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CJAL-503/CORES/off-white-1796693771075.jpg"
         ]
       },
-      "ordem": 7
+      "ordem": 8
     },
     {
       "sku": "ZUM-VDDN-103",
@@ -247,7 +273,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 8
+      "ordem": 9
     },
     {
       "sku": "ZUM-CLCN-401",
@@ -281,7 +307,7 @@
           "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CLCN-401/CORES/azul-1796955912018.jpg"
         ]
       },
-      "ordem": 9
+      "ordem": 10
     },
     {
       "sku": "ZUM-SKMD-600",
@@ -334,7 +360,7 @@
           "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-SKMD-600/CORES/caqui-1786085543517.jpg"
         ]
       },
-      "ordem": 10
+      "ordem": 11
     },
     {
       "sku": "ZUM-CMLS-900",
@@ -363,7 +389,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 11
+      "ordem": 12
     },
     {
       "sku": "ZUM-VDTQC-114",
@@ -388,7 +414,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 12
+      "ordem": 13
     },
     {
       "sku": "ZUM-PABD-1000",
@@ -412,7 +438,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 13
+      "ordem": 14
     },
     {
       "sku": "ZUM-BDRE-302",
@@ -440,7 +466,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 14
+      "ordem": 15
     },
     {
       "sku": "ZUM-TSBC-201",
@@ -469,7 +495,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 15
+      "ordem": 16
     },
     {
       "sku": "ZUM-CC-400",
@@ -510,7 +536,7 @@
           "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CC-400/CORES/bege-1783569804849.jpg"
         ]
       },
-      "ordem": 16
+      "ordem": 17
     },
     {
       "sku": "ZUM-VDMG-104",
@@ -562,7 +588,7 @@
           "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDMG-104/CORES/rosa-1786592403907.jpg"
         ]
       },
-      "ordem": 17
+      "ordem": 18
     },
     {
       "sku": "ZUM-VDPL-107",
@@ -600,7 +626,7 @@
           "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDPL-107/CORES/azul-1783862858611.jpg"
         ]
       },
-      "ordem": 18
+      "ordem": 19
     },
     {
       "sku": "ZUM-VDRC-105",
@@ -635,7 +661,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 19
+      "ordem": 20
     },
     {
       "sku": "ZUM-BDBM-301",
@@ -662,32 +688,6 @@
       "fotos": [
         "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-BDBM-301/midia-1790135074308.png",
         "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-BDBM-301/midia-1790135079022.png"
-      ],
-      "coresHex": {},
-      "fotosCores": {},
-      "ordem": 20
-    },
-    {
-      "sku": "ZUM-BLTQC-702",
-      "nome": "Blusa tomara que caia",
-      "cat": "Blusas",
-      "preco": 295,
-      "cores": [
-        "Amarelo",
-        "Verde"
-      ],
-      "tamanhos": [
-        "P",
-        "M"
-      ],
-      "stock": "Em estoque",
-      "badge": "",
-      "destaque": "",
-      "descricao": "",
-      "estoqueNum": 6,
-      "ativo": true,
-      "fotos": [
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-BLTQC-702/midia-1796956856528.png"
       ],
       "coresHex": {},
       "fotosCores": {},
