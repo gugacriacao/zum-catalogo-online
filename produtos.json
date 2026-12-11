@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-11T02:39:32.576Z",
+  "geradoEm": "2026-12-11T02:41:13.693Z",
   "coresHex": {
     "listrada": "#e30821"
   },
@@ -668,6 +668,32 @@
       "ordem": 20
     },
     {
+      "sku": "ZUM-BLTQC-702",
+      "nome": "Blusa tomara que caia",
+      "cat": "Blusas",
+      "preco": 295,
+      "cores": [
+        "Amarelo",
+        "Verde"
+      ],
+      "tamanhos": [
+        "P",
+        "M"
+      ],
+      "stock": "Em estoque",
+      "badge": "",
+      "destaque": "",
+      "descricao": "",
+      "estoqueNum": 6,
+      "ativo": true,
+      "fotos": [
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-BLTQC-702/midia-1796956856528.png"
+      ],
+      "coresHex": {},
+      "fotosCores": {},
+      "ordem": 21
+    },
+    {
       "sku": "ZUM-VDDR-111",
       "nome": "Vestido drapeado rosa",
       "cat": "Vestidos",
@@ -692,7 +718,7 @@
       "fotos": [],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 21
+      "ordem": 22
     },
     {
       "sku": "ZUM-TSLT-202",
@@ -724,7 +750,7 @@
           "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-TSLT-202/CORES/azul-marinho-1790138900639.jpg"
         ]
       },
-      "ordem": 22
+      "ordem": 23
     },
     {
       "sku": "ZUM-BLPL-701",
@@ -750,7 +776,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 23
+      "ordem": 24
     },
     {
       "sku": "ZUM-BDBA-300",
@@ -779,7 +805,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 24
+      "ordem": 25
     },
     {
       "sku": "ZUM-VDFU-106",
@@ -805,7 +831,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 25
+      "ordem": 26
     },
     {
       "sku": "ZUM-VDBT-102",
@@ -837,7 +863,7 @@
           "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDBT-102/CORES/preto-1783520039715.jpg"
         ]
       },
-      "ordem": 26
+      "ordem": 27
     },
     {
       "sku": "ZUM-TSOV-200",
@@ -871,7 +897,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 27
+      "ordem": 28
     },
     {
       "sku": "ZUM-KMBC-001",
@@ -895,7 +921,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 28
+      "ordem": 29
     },
     {
       "sku": "ZUM-CABO-1100",
@@ -919,7 +945,7 @@
       "fotos": [],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 29
+      "ordem": 30
     },
     {
       "sku": "ZUM-CJBC-001",
@@ -938,30 +964,6 @@
       "descricao": "",
       "estoqueNum": 0,
       "ativo": false,
-      "fotos": [],
-      "coresHex": {},
-      "fotosCores": {},
-      "ordem": 30
-    },
-    {
-      "sku": "ZUM-BLTQC-702",
-      "nome": "Blusa tomara que caia",
-      "cat": "Blusas",
-      "preco": 295,
-      "cores": [
-        "Amarelo",
-        "Verde"
-      ],
-      "tamanhos": [
-        "P",
-        "M"
-      ],
-      "stock": "Em estoque",
-      "badge": "",
-      "destaque": "",
-      "descricao": "",
-      "estoqueNum": 6,
-      "ativo": true,
       "fotos": [],
       "coresHex": {},
       "fotosCores": {},
