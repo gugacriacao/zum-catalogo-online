@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-11T02:26:14.535Z",
+  "geradoEm": "2026-12-11T02:28:18.606Z",
   "coresHex": {
     "listrada": "#e30821"
   },
@@ -796,8 +796,8 @@
       "badge": "",
       "destaque": "",
       "descricao": "",
-      "estoqueNum": 0,
-      "ativo": false,
+      "estoqueNum": 1,
+      "ativo": true,
       "fotos": [
         "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-BDBM-301/midia-1790135074308.png",
         "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-BDBM-301/midia-1790135079022.png"
