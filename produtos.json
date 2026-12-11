@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-11T02:28:18.606Z",
+  "geradoEm": "2026-12-11T02:39:32.576Z",
   "coresHex": {
     "listrada": "#e30821"
   },
@@ -92,6 +92,62 @@
       "ordem": 3
     },
     {
+      "sku": "ZUM-VDLT-113",
+      "nome": "Vestido listrado",
+      "cat": "Vestidos",
+      "preco": 469,
+      "cores": [
+        "Listrada"
+      ],
+      "tamanhos": [
+        "P",
+        "M"
+      ],
+      "stock": "Em estoque",
+      "badge": "",
+      "destaque": "",
+      "descricao": "",
+      "estoqueNum": 3,
+      "ativo": true,
+      "fotos": [
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDLT-113/midia-1796694827682.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDLT-113/midia-1796694834837.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDLT-113/midia-1796694839465.png"
+      ],
+      "coresHex": {
+        "Listrada": "#d0d1c1"
+      },
+      "fotosCores": {},
+      "ordem": 4
+    },
+    {
+      "sku": "ZUM-RGBB-801",
+      "nome": "Regata babado",
+      "cat": "Regatas",
+      "preco": 239,
+      "cores": [
+        "Preto"
+      ],
+      "tamanhos": [
+        "P",
+        "M"
+      ],
+      "stock": "Em estoque",
+      "badge": "",
+      "destaque": "",
+      "descricao": "",
+      "estoqueNum": 3,
+      "ativo": true,
+      "fotos": [
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-RGBB-801/midia-1796956223637.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-RGBB-801/midia-1796956335373.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-RGBB-801/midia-1796956239152.png"
+      ],
+      "coresHex": {},
+      "fotosCores": {},
+      "ordem": 5
+    },
+    {
       "sku": "ZUM-CLAL-403",
       "nome": "Calça alfaiataria",
       "cat": "Calças",
@@ -119,7 +175,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 4
+      "ordem": 6
     },
     {
       "sku": "ZUM-CJAL-503",
@@ -156,36 +212,7 @@
           "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CJAL-503/CORES/off-white-1796693771075.jpg"
         ]
       },
-      "ordem": 5
-    },
-    {
-      "sku": "ZUM-VDLT-113",
-      "nome": "Vestido listrado",
-      "cat": "Vestidos",
-      "preco": 469,
-      "cores": [
-        "Listrada"
-      ],
-      "tamanhos": [
-        "P",
-        "M"
-      ],
-      "stock": "Em estoque",
-      "badge": "",
-      "destaque": "",
-      "descricao": "",
-      "estoqueNum": 3,
-      "ativo": true,
-      "fotos": [
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDLT-113/midia-1796694827682.png",
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDLT-113/midia-1796694834837.png",
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDLT-113/midia-1796694839465.png"
-      ],
-      "coresHex": {
-        "Listrada": "#d0d1c1"
-      },
-      "fotosCores": {},
-      "ordem": 6
+      "ordem": 7
     },
     {
       "sku": "ZUM-VDDN-103",
@@ -220,7 +247,41 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 7
+      "ordem": 8
+    },
+    {
+      "sku": "ZUM-CLCN-401",
+      "nome": "Calça cenoura",
+      "cat": "Calças",
+      "preco": 369,
+      "cores": [
+        "Amarela",
+        "Azul"
+      ],
+      "tamanhos": [
+        "P",
+        "M",
+        "G"
+      ],
+      "stock": "Em estoque",
+      "badge": "",
+      "destaque": "",
+      "descricao": "",
+      "estoqueNum": 5,
+      "ativo": true,
+      "fotos": [
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CLCN-401/midia-1784417427555.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CLCN-401/midia-1784417417779.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CLCN-401/midia-1784417434671.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CLCN-401/midia-1796955855257.png"
+      ],
+      "coresHex": {},
+      "fotosCores": {
+        "Azul": [
+          "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CLCN-401/CORES/azul-1796955912018.jpg"
+        ]
+      },
+      "ordem": 9
     },
     {
       "sku": "ZUM-SKMD-600",
@@ -273,7 +334,36 @@
           "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-SKMD-600/CORES/caqui-1786085543517.jpg"
         ]
       },
-      "ordem": 8
+      "ordem": 10
+    },
+    {
+      "sku": "ZUM-CMLS-900",
+      "nome": "Camisaria",
+      "cat": "Camisaria",
+      "preco": 289,
+      "cores": [
+        "Branco",
+        "Azul marinho"
+      ],
+      "tamanhos": [
+        "P",
+        "M",
+        "G"
+      ],
+      "stock": "Em estoque",
+      "badge": "",
+      "destaque": "",
+      "descricao": "",
+      "estoqueNum": 1,
+      "ativo": true,
+      "fotos": [
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CMLS-900/midia-1785535365355.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CMLS-900/midia-1785535373974.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CMLS-900/midia-1785535378363.png"
+      ],
+      "coresHex": {},
+      "fotosCores": {},
+      "ordem": 11
     },
     {
       "sku": "ZUM-VDTQC-114",
@@ -298,41 +388,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 9
-    },
-    {
-      "sku": "ZUM-CLCN-401",
-      "nome": "Calça cenoura",
-      "cat": "Calças",
-      "preco": 369,
-      "cores": [
-        "Amarela",
-        "Azul"
-      ],
-      "tamanhos": [
-        "P",
-        "M",
-        "G"
-      ],
-      "stock": "Em estoque",
-      "badge": "",
-      "destaque": "",
-      "descricao": "",
-      "estoqueNum": 5,
-      "ativo": true,
-      "fotos": [
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CLCN-401/midia-1784417427555.png",
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CLCN-401/midia-1784417417779.png",
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CLCN-401/midia-1784417434671.png",
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CLCN-401/midia-1796955855257.png"
-      ],
-      "coresHex": {},
-      "fotosCores": {
-        "Azul": [
-          "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CLCN-401/CORES/azul-1796955912018.jpg"
-        ]
-      },
-      "ordem": 10
+      "ordem": 12
     },
     {
       "sku": "ZUM-PABD-1000",
@@ -356,7 +412,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 11
+      "ordem": 13
     },
     {
       "sku": "ZUM-BDRE-302",
@@ -384,7 +440,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 12
+      "ordem": 14
     },
     {
       "sku": "ZUM-TSBC-201",
@@ -413,7 +469,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 13
+      "ordem": 15
     },
     {
       "sku": "ZUM-CC-400",
@@ -454,7 +510,7 @@
           "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CC-400/CORES/bege-1783569804849.jpg"
         ]
       },
-      "ordem": 14
+      "ordem": 16
     },
     {
       "sku": "ZUM-VDMG-104",
@@ -506,7 +562,7 @@
           "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDMG-104/CORES/rosa-1786592403907.jpg"
         ]
       },
-      "ordem": 15
+      "ordem": 17
     },
     {
       "sku": "ZUM-VDPL-107",
@@ -544,7 +600,7 @@
           "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDPL-107/CORES/azul-1783862858611.jpg"
         ]
       },
-      "ordem": 16
+      "ordem": 18
     },
     {
       "sku": "ZUM-VDRC-105",
@@ -579,43 +635,20 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 17
+      "ordem": 19
     },
     {
-      "sku": "ZUM-RGRE-800",
-      "nome": "Regata renda",
-      "cat": "Regatas",
-      "preco": 189,
+      "sku": "ZUM-BDBM-301",
+      "nome": "Body manguinha",
+      "cat": "Bodies",
+      "preco": 119,
       "cores": [
-        "Off"
-      ],
-      "tamanhos": [
-        "P",
-        "M"
-      ],
-      "stock": "Em estoque",
-      "badge": "",
-      "destaque": "",
-      "descricao": "",
-      "estoqueNum": 0,
-      "ativo": false,
-      "fotos": [
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-RGRE-800/midia-1784424275899.png",
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-RGRE-800/midia-1784423113035.png",
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-RGRE-800/midia-1784423119392.png"
-      ],
-      "coresHex": {},
-      "fotosCores": {},
-      "ordem": 18
-    },
-    {
-      "sku": "ZUM-VDBB-112",
-      "nome": "Vestido babado Vermelho",
-      "cat": "Vestidos",
-      "preco": 219,
-      "cores": [
-        "Vermelha",
-        "Capuccino"
+        "Cinza",
+        "Marrom",
+        "Preto",
+        "Bordô",
+        "Azul marinho",
+        "Verde"
       ],
       "tamanhos": [
         "UN"
@@ -624,14 +657,15 @@
       "badge": "",
       "destaque": "",
       "descricao": "",
-      "estoqueNum": 0,
-      "ativo": false,
+      "estoqueNum": 1,
+      "ativo": true,
       "fotos": [
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDBB-112/midia-1796696872835.png"
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-BDBM-301/midia-1790135074308.png",
+        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-BDBM-301/midia-1790135079022.png"
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 19
+      "ordem": 20
     },
     {
       "sku": "ZUM-VDDR-111",
@@ -658,7 +692,7 @@
       "fotos": [],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 20
+      "ordem": 21
     },
     {
       "sku": "ZUM-TSLT-202",
@@ -690,7 +724,7 @@
           "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-TSLT-202/CORES/azul-marinho-1790138900639.jpg"
         ]
       },
-      "ordem": 21
+      "ordem": 22
     },
     {
       "sku": "ZUM-BLPL-701",
@@ -716,7 +750,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 22
+      "ordem": 23
     },
     {
       "sku": "ZUM-BDBA-300",
@@ -745,66 +779,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 23
-    },
-    {
-      "sku": "ZUM-CMLS-900",
-      "nome": "Camisaria",
-      "cat": "Camisaria",
-      "preco": 289,
-      "cores": [
-        "Branco",
-        "Azul marinho"
-      ],
-      "tamanhos": [
-        "P",
-        "M",
-        "G"
-      ],
-      "stock": "Em estoque",
-      "badge": "",
-      "destaque": "",
-      "descricao": "",
-      "estoqueNum": 1,
-      "ativo": false,
-      "fotos": [
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CMLS-900/midia-1785535365355.png",
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CMLS-900/midia-1785535373974.png",
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-CMLS-900/midia-1785535378363.png"
-      ],
-      "coresHex": {},
-      "fotosCores": {},
       "ordem": 24
-    },
-    {
-      "sku": "ZUM-BDBM-301",
-      "nome": "Body manguinha",
-      "cat": "Bodies",
-      "preco": 119,
-      "cores": [
-        "Cinza",
-        "Marrom",
-        "Preto",
-        "Bordô",
-        "Azul marinho",
-        "Verde"
-      ],
-      "tamanhos": [
-        "UN"
-      ],
-      "stock": "Em estoque",
-      "badge": "",
-      "destaque": "",
-      "descricao": "",
-      "estoqueNum": 1,
-      "ativo": true,
-      "fotos": [
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-BDBM-301/midia-1790135074308.png",
-        "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-BDBM-301/midia-1790135079022.png"
-      ],
-      "coresHex": {},
-      "fotosCores": {},
-      "ordem": 25
     },
     {
       "sku": "ZUM-VDFU-106",
@@ -830,7 +805,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 26
+      "ordem": 25
     },
     {
       "sku": "ZUM-VDBT-102",
@@ -862,7 +837,7 @@
           "https://raw.githubusercontent.com/gugacriacao/zum-catalogo-online/main/FOTOS/ZUM-VDBT-102/CORES/preto-1783520039715.jpg"
         ]
       },
-      "ordem": 27
+      "ordem": 26
     },
     {
       "sku": "ZUM-TSOV-200",
@@ -896,7 +871,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 28
+      "ordem": 27
     },
     {
       "sku": "ZUM-KMBC-001",
@@ -920,7 +895,7 @@
       ],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 29
+      "ordem": 28
     },
     {
       "sku": "ZUM-CABO-1100",
@@ -944,53 +919,7 @@
       "fotos": [],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 30
-    },
-    {
-      "sku": "ZUM-VDBA-101",
-      "nome": "Vestido básico",
-      "cat": "Vestidos",
-      "preco": 179.9,
-      "cores": [
-        "Preto",
-        "Marrom"
-      ],
-      "tamanhos": [
-        "UN"
-      ],
-      "stock": "Em estoque",
-      "badge": "",
-      "destaque": "",
-      "descricao": "",
-      "estoqueNum": 0,
-      "ativo": false,
-      "fotos": [],
-      "coresHex": {},
-      "fotosCores": {},
-      "ordem": 31
-    },
-    {
-      "sku": "ZUM-VDALC-100",
-      "nome": "Vestido alça",
-      "cat": "Vestidos",
-      "preco": 179.9,
-      "cores": [
-        "Bordô",
-        "Off-white"
-      ],
-      "tamanhos": [
-        "UN"
-      ],
-      "stock": "Em estoque",
-      "badge": "",
-      "destaque": "",
-      "descricao": "",
-      "estoqueNum": 0,
-      "ativo": false,
-      "fotos": [],
-      "coresHex": {},
-      "fotosCores": {},
-      "ordem": 32
+      "ordem": 29
     },
     {
       "sku": "ZUM-CJBC-001",
@@ -1012,7 +941,7 @@
       "fotos": [],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 33
+      "ordem": 30
     },
     {
       "sku": "ZUM-BLTQC-702",
@@ -1036,30 +965,7 @@
       "fotos": [],
       "coresHex": {},
       "fotosCores": {},
-      "ordem": 34
-    },
-    {
-      "sku": "ZUM-RGBB-801",
-      "nome": "Regata babado",
-      "cat": "Regatas",
-      "preco": 239,
-      "cores": [
-        "Preto"
-      ],
-      "tamanhos": [
-        "P",
-        "M"
-      ],
-      "stock": "Em estoque",
-      "badge": "",
-      "destaque": "",
-      "descricao": "",
-      "estoqueNum": 3,
-      "ativo": true,
-      "fotos": [],
-      "coresHex": {},
-      "fotosCores": {},
-      "ordem": 35
+      "ordem": 31
     }
   ]
 }
