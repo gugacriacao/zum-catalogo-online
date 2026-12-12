@@ -197,14 +197,13 @@
 
   .overflow-x-auto::-webkit-scrollbar{display:none}
 
-  /* 12/12/2026: galeria do produto — arrastar com o dedo (celular) troca a foto */
-  #produtoImg{touch-action:pan-y}
-  #produtoImg > *{animation:galFade .25s ease}
-  @keyframes galFade{from{opacity:.35}to{opacity:1}}
+  /* 12/12/2026: galeria do produto no celular vira carrossel — a foto acompanha o dedo */
+  .gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+  .gal-track::-webkit-scrollbar{display:none}
+  .gal-slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
   .gal-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none}
-  .gal-dots span{width:6px;height:6px;border-radius:9999px;background:rgba(255,255,255,.55);box-shadow:0 0 2px rgba(0,0,0,.35)}
+  .gal-dots span{width:6px;height:6px;border-radius:9999px;background:rgba(255,255,255,.55);box-shadow:0 0 2px rgba(0,0,0,.35);transition:background .2s}
   .gal-dots span.on{background:#fff}
-  @media (min-width:640px){.gal-dots{display:none}}
 </style>
 </head>
 <body class="min-h-screen bg-background">
@@ -2097,36 +2096,60 @@ window.ZUM = (function(){
 
     wireGalThumbs();
 
-    // 12/12/2026: no celular, arrastar a foto pro lado troca pra próxima/anterior.
-    // Só reage a toque (no computador continua tudo igual). Arrasto vertical
-    // segue rolando a página normalmente.
+    // 12/12/2026: no celular a foto principal vira um carrossel — todas as fotos
+    // lado a lado e a cliente arrasta com o dedo (a foto acompanha o dedo e
+    // encaixa na próxima). No computador continua a foto única + miniaturas.
     (function(){
       var box = document.getElementById('produtoImg'); if(!box) return;
-      function dots(){
-        var gal = currentGallery(); var old = box.querySelector('.gal-dots'); if(old) old.remove();
-        if(gal.length<2) return;
-        var d = document.createElement('div'); d.className = 'gal-dots';
-        d.innerHTML = gal.map(function(_,i){ return '<span'+(i===state.mediaIndex?' class="on"':'')+'></span>'; }).join('');
-        box.appendChild(d);
+      var mq = window.matchMedia('(max-width:639px)');
+      var assinatura = '';
+      function marcarAtivo(){
+        box.querySelectorAll('.gal-dots span').forEach(function(s,i){ s.classList.toggle('on', i===state.mediaIndex); });
+        document.querySelectorAll('.gal-thumb').forEach(function(b){
+          var on = parseInt(b.getAttribute('data-idx'),10)===state.mediaIndex;
+          b.classList.toggle('border-foreground', on); b.classList.toggle('border-transparent', !on);
+        });
+        var t = document.querySelector('#galThumbsMobile .gal-thumb[data-idx="'+state.mediaIndex+'"]');
+        if(t && t.parentNode) t.parentNode.scrollTo({left: t.offsetLeft - (t.parentNode.clientWidth - t.clientWidth)/2, behavior:'smooth'});
+      }
+      function montarCarrossel(){
+        var gal = currentGallery();
+        assinatura = gal.join('|');
+        box.innerHTML = '<div class="gal-track">'+gal.map(function(url){
+            return '<div class="gal-slide">'+mediaTag(url, p.nome, 'aspect-[4/5] w-full object-cover')+'</div>';
+          }).join('')+'</div>'+
+          (gal.length>1 ? '<div class="gal-dots">'+gal.map(function(){ return '<span></span>'; }).join('')+'</div>' : '');
+        var track = box.querySelector('.gal-track');
+        track.scrollLeft = (state.mediaIndex||0) * track.clientWidth;
+        var timer = null;
+        track.addEventListener('scroll', function(){
+          var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+          if(i!==state.mediaIndex){ state.mediaIndex = i; clearTimeout(timer); timer = setTimeout(marcarAtivo, 60); }
+        }, {passive:true});
+        marcarAtivo();
       }
       var _upd = updateGallery;
       updateGallery = function(){
-        _upd(); dots();
-        var t = document.querySelector('#galThumbsMobile .gal-thumb[data-idx="'+state.mediaIndex+'"]');
-        if(t && t.scrollIntoView) try{ t.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'}); }catch(e){}
+        if(!mq.matches){ _upd(); return; }
+        var track = box.querySelector('.gal-track');
+        if(track && assinatura === currentGallery().join('|')){
+          // mesma galeria (ex.: tocou numa miniatura): desliza até a foto
+          track.scrollTo({left: (state.mediaIndex||0) * track.clientWidth, behavior:'smooth'});
+          marcarAtivo();
+        } else {
+          // galeria nova (ex.: trocou a cor): remonta o carrossel
+          var t1 = document.getElementById('galThumbs'); if(t1) t1.innerHTML = thumbsHTML();
+          var t2 = document.getElementById('galThumbsMobile'); if(t2) t2.innerHTML = thumbsHTML();
+          wireGalThumbs();
+          montarCarrossel();
+        }
       };
-      dots();
-      var x0 = null, y0 = 0;
-      box.addEventListener('touchstart', function(e){ if(e.touches.length!==1){ x0=null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
-      box.addEventListener('touchend', function(e){
-        if(x0===null) return;
-        var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
-        var gal = currentGallery();
-        if(gal.length<2 || Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)*1.2) return;
-        var n = gal.length;
-        state.mediaIndex = ((state.mediaIndex||0) + (dx<0 ? 1 : -1) + n) % n;
-        updateGallery();
-      }, {passive:true});
+      if(mq.matches) montarCarrossel();
+      var eraMobile = mq.matches;
+      window.addEventListener('resize', function(){
+        if(mq.matches === eraMobile) return; eraMobile = mq.matches; assinatura = '';
+        if(mq.matches) montarCarrossel(); else _upd();
+      });
     })();
     wireSizeButtons();
     wireCompra();
