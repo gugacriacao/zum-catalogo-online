@@ -135,6 +135,10 @@
   .cc-tab th:first-child,.cc-tab td:first-child{text-align:left}
   .cc-tab tr.sel td{font-weight:700;background:#f1ebe3}
   .cc-tab tr{cursor:pointer}
+
+  /* 12/12/2026: mesmo visual, mas o popup do produto cabe inteiro na tela (sem rolar).
+     A foto só diminui (centralizada, sem cortar) quando a tela é baixa. */
+  #modalBg .modal-img{display:block;width:auto;max-width:100%;max-height:max(180px, calc(90vh - 340px));margin-left:auto;margin-right:auto}
 </style>
 </head>
 <body>
@@ -644,6 +648,9 @@ function atualizarEstoqueModal(){
 }
 
 function fecharModal(){ document.getElementById('modalBg').classList.remove('show'); }
+
+// 12/12/2026: ESC fecha o popup do produto (sem precisar clicar no X)
+document.addEventListener('keydown', function(e){ if(e.key==='Escape' && document.getElementById('modalBg').classList.contains('show')) fecharModal(); });
 
 function confirmarAdd(){
   var p = acharProduto(modalSku);
