@@ -968,9 +968,12 @@ function atualizarSaldo(){
 //  - Repassada: cliente paga  base / (1 − taxa%)  → ZUM recebe exatamente a base.
 //  - Absorvida: cliente paga a base → ZUM recebe  base − base × taxa%.
 // As taxas vêm da aba "💳 Taxas Cartão" (r.taxas, se o ZumAgent mandar); senão usa
-// a tabela padrão abaixo, que é idêntica à aba hoje (conferida em 12/12/2026).
+// a tabela padrão abaixo, que é idêntica à aba hoje (plano Na Hora, atualizada em 12/12/2026).
 var TAXAS = [];
-var TAXAS_PADRAO_CREDITO = [4.20, 6.09, 7.01, 7.91, 8.80, 9.67, 12.59, 13.42, 14.25, 15.06, 15.87, 16.66];
+// Plano InfinitePay "Na Hora" — Link de Pagamento (Visa/Master/Elo), atualizado 12/12/2026.
+var TAXAS_PADRAO_CREDITO = [5.49, 10.89, 11.99, 12.59, 13.29, 13.99, 14.99, 15.59, 16.19, 16.89, 17.89, 18.29];
+// Amex não entra no plano Na Hora — mantém a tabela antiga (1 Dia Útil), igual à planilha.
+var TAXAS_AMEX_CREDITO = [4.20, 6.09, 7.01, 7.91, 8.80, 9.67, 12.59, 13.42, 14.25, 15.06, 15.87, 16.66];
 
 function montarTaxas(r){
   if(r && r.taxas && r.taxas.length){
@@ -981,7 +984,7 @@ function montarTaxas(r){
   var bands = (r && r.bandeiras && r.bandeiras.length) ? r.bandeiras : ['Master','Visa','Elo','Amex'];
   bands.forEach(function(b){
     TAXAS.push({bandeira:b, tipo:'Débito', parcelas:1, taxa:0});
-    TAXAS_PADRAO_CREDITO.forEach(function(tx,i){ TAXAS.push({bandeira:b, tipo:'Crédito', parcelas:i+1, taxa:tx}); });
+    (/amex/i.test(b) ? TAXAS_AMEX_CREDITO : TAXAS_PADRAO_CREDITO).forEach(function(tx,i){ TAXAS.push({bandeira:b, tipo:'Crédito', parcelas:i+1, taxa:tx}); });
   });
 }
 
