@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-11T02:53:59.832Z",
+  "geradoEm": "2026-12-12T15:17:27.041Z",
   "coresHex": {
     "listrada": "#e30821"
   },
@@ -8,7 +8,7 @@
       "sku": "ZUM-CJLT-505",
       "nome": "Conjunto listrado",
       "cat": "Conjuntos",
-      "preco": 499,
+      "preco": 519,
       "cores": [
         "Azul",
         "Marrom"
@@ -124,7 +124,7 @@
       "sku": "ZUM-RGBB-801",
       "nome": "Regata babado",
       "cat": "Regatas",
-      "preco": 239,
+      "preco": 269,
       "cores": [
         "Preto"
       ],
@@ -968,6 +968,52 @@
       "coresHex": {},
       "fotosCores": {},
       "ordem": 31
+    },
+    {
+      "sku": "ZUM-VDBA-101",
+      "nome": "Vestido básico",
+      "cat": "Vestidos",
+      "preco": 179.9,
+      "cores": [
+        "Preto",
+        "Marrom"
+      ],
+      "tamanhos": [
+        "UN"
+      ],
+      "stock": "Em estoque",
+      "badge": "",
+      "destaque": "",
+      "descricao": "",
+      "estoqueNum": 0,
+      "ativo": false,
+      "fotos": [],
+      "coresHex": {},
+      "fotosCores": {},
+      "ordem": 32
+    },
+    {
+      "sku": "ZUM-VDALC-100",
+      "nome": "Vestido alça",
+      "cat": "Vestidos",
+      "preco": 179.9,
+      "cores": [
+        "Bordô",
+        "Off-white"
+      ],
+      "tamanhos": [
+        "UN"
+      ],
+      "stock": "Em estoque",
+      "badge": "",
+      "destaque": "",
+      "descricao": "",
+      "estoqueNum": 0,
+      "ativo": false,
+      "fotos": [],
+      "coresHex": {},
+      "fotosCores": {},
+      "ordem": 33
     }
   ]
 }
