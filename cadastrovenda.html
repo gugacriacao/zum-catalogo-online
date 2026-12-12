@@ -126,6 +126,15 @@
   #statusPag .swatch,#metodoPag .swatch{padding:.6rem .5rem;text-align:center}
   .pin-card{background:#fff;border-radius:1rem;padding:1.75rem;max-width:340px;width:100%;text-align:center}
   #pinInput{text-align:center;font-size:1.4rem;letter-spacing:.4em}
+  /* Resumo do cartão (12/12/2026) */
+  .cc-box{border:1px solid var(--border);border-radius:.75rem;padding:.75rem;margin-top:.6rem;background:#faf8f5;font-size:.85rem}
+  .cc-row{display:flex;justify-content:space-between;margin:.15rem 0}
+  .cc-big{font-size:1.05rem;font-weight:700}
+  .cc-tab{width:100%;border-collapse:collapse;margin-top:.5rem;font-size:.78rem}
+  .cc-tab th,.cc-tab td{padding:.3rem .35rem;border-bottom:1px solid var(--border);text-align:right}
+  .cc-tab th:first-child,.cc-tab td:first-child{text-align:left}
+  .cc-tab tr.sel td{font-weight:700;background:#f1ebe3}
+  .cc-tab tr{cursor:pointer}
 </style>
 </head>
 <body>
@@ -247,8 +256,8 @@
 
     <div class="mt-3" id="blocoCartao" style="display:none">
       <div class="flex gap-2">
-        <select id="cartaoBandeira" style="flex:2"><option value="">Bandeira (opcional)</option></select>
-        <select id="cartaoParcelas" style="flex:1">
+        <select id="cartaoBandeira" style="flex:2" onchange="atualizarResumoCartao()"><option value="">Bandeira</option></select>
+        <select id="cartaoParcelas" style="flex:1" onchange="atualizarResumoCartao()">
           <option value="1">1x</option><option value="2">2x</option><option value="3">3x</option>
           <option value="4">4x</option><option value="5">5x</option><option value="6">6x</option>
           <option value="7">7x</option><option value="8">8x</option><option value="9">9x</option>
@@ -256,9 +265,9 @@
         </select>
       </div>
       <label class="flex items-center gap-2 text-sm mt-2 cursor-pointer">
-        <input type="checkbox" id="cartaoRepassar" style="width:auto;min-height:auto"> Taxa da maquininha repassada pra cliente
+        <input type="checkbox" id="cartaoRepassar" style="width:auto;min-height:auto" onchange="atualizarResumoCartao()"> Taxa da maquininha repassada pra cliente
       </label>
-      <div class="label-caps mt-1">Com bandeira escolhida, a taxa entra no lucro igual ao ZUM Agent.</div>
+      <div id="cartaoResumo"></div>
     </div>
 
     <div class="mt-3" id="blocoValorPago" style="display:none">
@@ -726,6 +735,7 @@ function calcTotais(){
 
   atualizarBarraSacola(subtotal - desconto + frete);
   if(typeof atualizarSaldo === 'function') atualizarSaldo();
+  if(typeof atualizarResumoCartao === 'function') atualizarResumoCartao();
 }
 
 // Barra da sacola, embutida no fluxo da página (ver CSS #cartBar) — só
@@ -823,8 +833,11 @@ async function carregarDadosProtegidos(p){
   CLIENTES = (r.clientes||[]).filter(function(c){ return c.nome; })
     .sort(function(a,b){ return a.nome.localeCompare(b.nome,'pt-BR'); });
   var sel = document.getElementById('cartaoBandeira');
-  sel.innerHTML = '<option value="">Bandeira (opcional)</option>' +
+  sel.innerHTML = '<option value="">Bandeira</option>' +
     (r.bandeiras||[]).map(function(b){ return '<option value="'+esc(b)+'">'+esc(b)+'</option>'; }).join('');
+  montarTaxas(r);
+  if(!sel.value && sel.options.length > 1) sel.selectedIndex = 1; // já vem com a 1ª bandeira
+  atualizarResumoCartao();
   document.getElementById('statusHeader').textContent = 'online · '+CLIENTES.length+' clientes';
   return true;
 }
@@ -927,6 +940,7 @@ function setMetodo(btn){
   METODO_PAG = btn.getAttribute('data-v');
   [...document.querySelectorAll('#metodoPag .swatch')].forEach(function(b){ b.classList.toggle('sel', b===btn); });
   atualizarCartao();
+  atualizarResumoCartao();
 }
 
 function atualizarCartao(){
@@ -947,6 +961,114 @@ function atualizarSaldo(){
   var pago = Number(String(document.getElementById('valorPago').value||'0').replace(',','.')) || 0;
   var t = totalAtual().total;
   el.textContent = pago > 0 ? ('Fica devendo: ' + brl(Math.max(t - pago, 0))) : '';
+}
+
+// ---------------- CARTÃO: TAXAS, PARCELAS E VALOR FINAL (12/12/2026) ----------------
+// Mesma conta do ZumAgent (_calcularTaxaCartao), pra tela bater com o que é gravado:
+//  - Repassada: cliente paga  base / (1 − taxa%)  → ZUM recebe exatamente a base.
+//  - Absorvida: cliente paga a base → ZUM recebe  base − base × taxa%.
+// As taxas vêm da aba "💳 Taxas Cartão" (r.taxas, se o ZumAgent mandar); senão usa
+// a tabela padrão abaixo, que é idêntica à aba hoje (conferida em 12/12/2026).
+var TAXAS = [];
+var TAXAS_PADRAO_CREDITO = [4.20, 6.09, 7.01, 7.91, 8.80, 9.67, 12.59, 13.42, 14.25, 15.06, 15.87, 16.66];
+
+function montarTaxas(r){
+  if(r && r.taxas && r.taxas.length){
+    TAXAS = r.taxas.map(function(t){ return {bandeira:String(t.bandeira), tipo:String(t.tipo), parcelas:Number(t.parcelas)||1, taxa:Number(t.taxa)||0}; });
+    return;
+  }
+  TAXAS = [];
+  var bands = (r && r.bandeiras && r.bandeiras.length) ? r.bandeiras : ['Master','Visa','Elo','Amex'];
+  bands.forEach(function(b){
+    TAXAS.push({bandeira:b, tipo:'Débito', parcelas:1, taxa:0});
+    TAXAS_PADRAO_CREDITO.forEach(function(tx,i){ TAXAS.push({bandeira:b, tipo:'Crédito', parcelas:i+1, taxa:tx}); });
+  });
+}
+
+function taxaDe(bandeira, tipo, parcelas){
+  var b = String(bandeira||'').toLowerCase(), t = String(tipo||'').toLowerCase(), n = Number(parcelas)||1;
+  var a = TAXAS.filter(function(x){ return x.bandeira.toLowerCase()===b && x.tipo.toLowerCase()===t && x.parcelas===n; })[0];
+  return a ? a.taxa : 0;
+}
+
+function r2(v){ return Math.round(v*100)/100; }
+
+// Simula o cartão sobre a base (produtos − desconto + frete), igual ao ZumAgent.
+function simularCartao(base, pct, n, repassa){
+  var p = pct/100;
+  var totalCliente = repassa && p < 1 ? base/(1-p) : base;
+  var taxaRS = repassa ? (totalCliente - base) : base*p;
+  return { base:base, pct:pct, n:n, repassa:repassa,
+           totalCliente: r2(totalCliente), parcela: r2(totalCliente/n),
+           taxaRS: r2(taxaRS), liquido: r2(repassa ? base : base - taxaRS) };
+}
+
+// Estado atual do cartão na tela (null se não é cartão ou falta bandeira)
+function cartaoAtual(){
+  if(!(METODO_PAG==='Crédito' || METODO_PAG==='Débito') || STATUS_PAG==='❌ Pendente') return null;
+  var bandeira = document.getElementById('cartaoBandeira').value;
+  if(!bandeira) return null;
+  var n = METODO_PAG==='Crédito' ? (Number(document.getElementById('cartaoParcelas').value)||1) : 1;
+  var repassa = !!document.getElementById('cartaoRepassar').checked;
+  var base = totalAtual().total;
+  return Object.assign({bandeira:bandeira, tipo:METODO_PAG},
+    simularCartao(base, taxaDe(bandeira, METODO_PAG, n), n, repassa));
+}
+
+function escolherParcela(n){
+  document.getElementById('cartaoParcelas').value = String(n);
+  atualizarResumoCartao();
+}
+
+var CC_TABELA_ABERTA = false;
+function alternarTabelaParcelas(){ CC_TABELA_ABERTA = !CC_TABELA_ABERTA; atualizarResumoCartao(); }
+
+function atualizarResumoCartao(){
+  var box = document.getElementById('cartaoResumo'); if(!box) return;
+  var ehCartao = (METODO_PAG==='Crédito' || METODO_PAG==='Débito') && STATUS_PAG!=='❌ Pendente';
+  var base = totalAtual().total;
+  var bandeira = document.getElementById('cartaoBandeira').value;
+  var repassa = !!document.getElementById('cartaoRepassar').checked;
+
+  // Texto das opções do seletor de parcelas: "3x R$ 45,90"
+  var selP = document.getElementById('cartaoParcelas');
+  for(var k=0;k<selP.options.length;k++){
+    var n = k+1;
+    if(ehCartao && bandeira && base > 0 && METODO_PAG==='Crédito'){
+      var s = simularCartao(base, taxaDe(bandeira,'Crédito',n), n, repassa);
+      selP.options[k].text = n+'x '+brl(s.parcela);
+    } else {
+      selP.options[k].text = n+'x';
+    }
+  }
+
+  if(!ehCartao){ box.innerHTML=''; return; }
+  if(!bandeira){ box.innerHTML = '<div class="label-caps mt-1" style="color:#b5493f">Escolha a bandeira pra calcular taxa, parcelas e valor final.</div>'; return; }
+  if(!(base > 0)){ box.innerHTML = '<div class="label-caps mt-1">Adicione produtos pra ver os valores.</div>'; return; }
+
+  var c = cartaoAtual();
+  var rotulo = c.tipo==='Débito' ? 'Débito' : c.n+'x';
+  var h = '<div class="cc-box">'+
+    '<div class="cc-row"><span>Valor da venda</span><b>'+brl(c.base)+'</b></div>'+
+    '<div class="cc-row"><span>Taxa maquininha ('+c.bandeira+' '+rotulo+')</span><b>'+c.pct.toFixed(2).replace('.',',')+'%</b></div>'+
+    '<div class="cc-row"><span>'+(c.repassa?'Acréscimo pra cliente':'Taxa absorvida pela ZUM')+'</span><b style="color:'+(c.repassa?'inherit':'#b5493f')+'">'+(c.repassa?'+ ':'− ')+brl(c.taxaRS)+'</b></div>'+
+    '<div class="cc-row cc-big mt-1"><span>Cliente paga</span><span>'+brl(c.totalCliente)+'</span></div>'+
+    (c.n>1 ? '<div class="cc-row cc-big"><span>Parcelas</span><span>'+c.n+'x de '+brl(c.parcela)+'</span></div>' : '')+
+    '<div class="cc-row"><span>ZUM recebe (líquido)</span><b style="color:#3f7d4f">'+brl(c.liquido)+'</b></div>';
+  if(c.pct===0 && c.tipo==='Crédito') h += '<div class="label-caps mt-1" style="color:#b5493f">Sem taxa cadastrada pra essa combinação na aba 💳 Taxas Cartão.</div>';
+
+  if(c.tipo==='Crédito'){
+    h += '<button type="button" class="link-btn mt-2" onclick="alternarTabelaParcelas()">'+(CC_TABELA_ABERTA?'esconder':'ver')+' tabela 1x a 12x</button>';
+    if(CC_TABELA_ABERTA){
+      h += '<table class="cc-tab"><tr><th>Parc.</th><th>Taxa</th><th>Parcela</th><th>Cliente paga</th><th>ZUM recebe</th></tr>';
+      for(var i=1;i<=12;i++){
+        var s = simularCartao(base, taxaDe(c.bandeira,'Crédito',i), i, c.repassa);
+        h += '<tr class="'+(i===c.n?'sel':'')+'" onclick="escolherParcela('+i+')"><td>'+i+'x</td><td>'+s.pct.toFixed(2).replace('.',',')+'%</td><td>'+brl(s.parcela)+'</td><td>'+brl(s.totalCliente)+'</td><td>'+brl(s.liquido)+'</td></tr>';
+      }
+      h += '</table><div class="label-caps mt-1">Toque numa linha pra escolher a parcela.</div>';
+    }
+  }
+  box.innerHTML = h + '</div>';
 }
 
 // ---------------- CADASTRAR ----------------
@@ -984,6 +1106,9 @@ async function cadastrarVenda(){
 
   var cartao = null;
   var bandeira = document.getElementById('cartaoBandeira').value;
+  if((METODO_PAG==='Crédito' || METODO_PAG==='Débito') && STATUS_PAG!=='❌ Pendente' && !bandeira)
+    return erro('Escolha a bandeira do cartão — sem ela a taxa e o valor final não são calculados.');
+  var cc = cartaoAtual();
   if((METODO_PAG==='Crédito' || METODO_PAG==='Débito') && bandeira && STATUS_PAG!=='❌ Pendente'){
     cartao = { bandeira: bandeira, tipo: METODO_PAG,
                parcelas: METODO_PAG==='Crédito' ? Number(document.getElementById('cartaoParcelas').value)||1 : 1,
@@ -1015,6 +1140,9 @@ async function cadastrarVenda(){
     (t.frete>0 ? '\nFrete: '+brl(t.frete) : '')+
     '\nTotal: '+brl(t.total)+
     '\n\nPagamento: '+STATUS_PAG+(venda.metodoPagamento ? ' · '+venda.metodoPagamento : '')+
+    (cc ? '\nCartão '+cc.bandeira+(cc.tipo==='Crédito' ? ' '+cc.n+'x de '+brl(cc.parcela) : '')+
+          ' · taxa '+cc.pct.toFixed(2).replace('.',',')+'% '+(cc.repassa?'(repassada)':'(ZUM absorve)')+
+          '\nCliente paga: '+brl(cc.totalCliente)+' · ZUM recebe: '+brl(cc.liquido) : '')+
     (valorPago ? '\nPago agora: '+brl(valorPago)+' · Saldo: '+brl(t.total-valorPago) : ''));
   if(!ok) return;
 
@@ -1044,6 +1172,8 @@ async function cadastrarVenda(){
     (t.desconto>0 ? '\nDesconto: − '+brl(t.desconto) : '')+
     (t.frete>0 ? '\nFrete: '+brl(t.frete) : '')+
     '\nTotal: '+brl(t.total)+'\n'+
+    (cc && cc.repassa && cc.taxaRS > 0 ? 'Acréscimo cartão: '+brl(cc.taxaRS)+'\nTotal no cartão: '+brl(cc.totalCliente)+'\n' : '')+
+    (cc && cc.tipo==='Crédito' && cc.n>1 ? 'Parcelado em '+cc.n+'x de '+brl(cc.parcela)+'\n' : '')+
     (STATUS_PAG==='✅ Pago' ? '\nPagamento confirmado ('+venda.metodoPagamento+'). Obrigada! ✨'
      : STATUS_PAG==='🟡 Parcial' ? '\nRecebido: '+brl(valorPago)+'\nFalta: '+brl(t.total-valorPago)+(venda.vencimento?' até '+dataBR(venda.vencimento):'')
      : '\nPagamento pendente'+(venda.vencimento?' — vencimento '+dataBR(venda.vencimento):'')+'.');
